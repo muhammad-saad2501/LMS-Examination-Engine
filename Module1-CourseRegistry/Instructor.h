@@ -1,44 +1,22 @@
-#include <iostream>
-#include <string>
-using namespace std;
+#pragma once
+#include "Person.h"
 
-class Instructor
+class Instructor : public Person
 {
     private:
-    string name;
-    int id;
+    string department;
     public:
-    Instructor()
+    Instructor() : Person()
     {
-        name = "";
-        id = 0;
+        department = "";
     }
-    Instructor(string n, int i)
+    Instructor(string n, int i, string d) : Person(n, i)
     {
-        name = n;
-        setId(i);
+        department = d;
     }
-    void setName(string n)
-    {
-        name = n;
-    }
-    void setId(int i)
-    {
-        if (i > 0)
-            id = i;
-        else
-            id = 0;
-    }
-    string getName()
-    {
-        return name;
-    }
-    int getId()
-    {
-        return id;
-    }
+    string getDepartment() { return department; }
     void display()
     {
-        cout << name << " (ID: " << id << ")" << endl;
+        cout << "Instructor: " << name << " (ID: " << id << "), Dept: " << department << endl;
     }
 };
