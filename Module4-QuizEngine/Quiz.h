@@ -1,75 +1,74 @@
+#pragma once
 #include "Question.h"
+#include "../Module 5-Grade book/Assessment.h"
+#include "../Module 5-Grade book/Student.h"
+#include "../Module1-CourseRegistry/Course.h"
 
-class Quiz
+class Quiz : public Assessment
 {
     private:
     string quizId;
     Question questions[10];
     int questionCount;
-    int score;
     int totalPoints;
+    Course course;
+    bool courseSet;
     public:
-    Quiz(string id)
+    Quiz(string id, double w) : Assessment("Quiz " + id, 0, 100, w)
     {
-        quizId=id;
-        questionCount=0;
-        score=0;
-        totalPoints=0;
+        quizId = id;
+        questionCount = 0;
+        totalPoints = 0;
+        courseSet = false;
     }
-    bool addQuestion(Question q)
+    void setCourse(Course c)
     {
-        if(questionCount>=10)
+        course = c;
+        courseSet = true;
+    }
+    bool addQuestion(string text, string a, string b, string c, string d, char correct, int points)
+    {
+        if (questionCount >= 10)
         {
-            cout<<"Quiz is Full!"<<endl;
+            cout << "Quiz is full!" << endl;
             return false;
         }
-        questions[questionCount]=q;
+        Question q(text, a, b, c, d, correct, points);
+        questions[questionCount] = q;
         questionCount++;
-        totalPoints = totalPoints + q.getPoints();
+        totalPoints = totalPoints + points;
         return true;
     }
     void takeQuiz()
     {
-        score=0;
-        cout<<"=== Quiz "<<quizId<<" ==="<<endl<<endl;
-        for(int i=0;i<questionCount;i++)
+        int score = 0;
+        cout << "=== Quiz " << quizId << " ===" << endl;
+        if (courseSet)
+            cout << "Course: " << course.getName() << endl;
+        for (int i = 0; i < questionCount; i++)
+        {
+            cout << "Q" << i + 1 << ". ";
+            questions[i].display();
+            char answer;
+            cout << "Your Answer: ";
+            cin >> answer;
+            if (questions[i].checkAnswer(answer))
             {
-                cout<<"Q"<<i+1<<". ";
-                questions[i].display();
-                char answer;
-                cout<<"Your Answer: ";
-                cin>>answer;
-                if(questions[i].checkAnswer(answer))
-                {
-                    score=score+questions[i].getPoints();
-                    cout<<"> CORRECT (+"<<questions[i].getPoints()<<" pts)"<<endl<<endl;
-                }
-                else
-                {
-                    cout<<"> WRONG"<<endl<<endl;
-                }
+                score = score + questions[i].getPoints();
+                cout << "CORRECT" << endl;
             }
-    }
-    string getQuizId()
-    {
-        return quizId;
-    }
-    int getScore()
-    {
-        return score;
-    }
-    int getTotalPoints()
-    {
-        return totalPoints;
-    }
-    double getPercentage()
-    {
-        if(totalPoints==0)
-            return 0;
-        return (score*100.0)/totalPoints;
+            else
+                cout << "WRONG" << endl;
+        }
+        setTotalMarks(totalPoints);
+        setObtainedMarks(score);
     }
     void showResult()
     {
-        cout<<"Quiz Score: "<<score<<"/"<<totalPoints<<" ("<<getPercentage()<<"%)"<<endl;
+        cout << "Quiz Score: " << obtainedMarks << "/" << totalMarks << endl;
+    }
+    void showResultFor(Student s)
+    {
+        cout << "Result of " << s.getName() << ": " << obtainedMarks << "/" << totalMarks << endl;
     }
 };
