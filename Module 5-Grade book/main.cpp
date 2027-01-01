@@ -2,17 +2,41 @@
 
 int main()
 {
-    Student saad("M.Saad", 31);
-    Gradebook book(saad);
+    string name;
+    int id;
 
-    Course oop("CS201", "Object Oriented Programming", 3, "");
-    book.addCourse(oop);
+    cout << "Enter student name (one word): ";
+    cin >> name;
+    cout << "Enter student ID: ";
+    cin >> id;
 
-    Assessment midterm("Midterm", 40, 50, 30);
-    Assessment finalExam("Final", 85, 100, 50);
-    book.addAssessment("CS201", midterm);
-    book.addAssessment("CS201", finalExam);
+    Gradebook gradebook(name, id);
 
-    book.displayTranscript();
+    gradebook.addCourse("CS201", "Object Oriented Programming", 3);
+    gradebook.addCourse("CS201L", "Object Oriented Programming Lab", 1);
+    gradebook.addCourse("CS202", "Computer Organization and Assembly Language", 3);
+
+    string codes[3] = {"CS201", "CS201L", "CS202"};
+
+    for (int i = 0; i < 3; i++)
+    {
+        double quiz, midterm, final;
+
+        cout << endl << "Enter marks for " << codes[i] << endl;
+        cout << "Quiz (out of 10): ";
+        cin >> quiz;
+        cout << "Midterm (out of 50): ";
+        cin >> midterm;
+        cout << "Final (out of 100): ";
+        cin >> final;
+
+        gradebook.addAssessment(codes[i], "Quiz", quiz, 10, 20);
+        gradebook.addAssessment(codes[i], "Midterm", midterm, 50, 30);
+        gradebook.addAssessment(codes[i], "Final", final, 100, 50);
+    }
+
+    cout << endl;
+    gradebook.displayTranscript();
+
     return 0;
 }
