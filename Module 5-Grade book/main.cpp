@@ -2,8 +2,8 @@
 
 int main()
 {
-    Student ali("Ali Raza", 1001);
-    Gradebook book(ali);
+    Student saad("M.Saad", 31);
+    Gradebook book(Saad);
 
     Course oop("CS201", "Object Oriented Programming", 3, "");
     book.addCourse(oop);
