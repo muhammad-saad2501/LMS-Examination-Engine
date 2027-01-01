@@ -3,7 +3,7 @@
 int main()
 {
     Student saad("M.Saad", 31);
-    Gradebook book(Saad);
+    Gradebook book(saad);
 
     Course oop("CS201", "Object Oriented Programming", 3, "");
     book.addCourse(oop);
