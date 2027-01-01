@@ -2,7 +2,7 @@
 
 int main()
 {
-    Student saad("M.saad ", 31);
+    Student saad("M.Saad ", 31);
     Gradebook book(saad);
 
     Course oop("CS201", "Object Oriented Programming", 3, "");
