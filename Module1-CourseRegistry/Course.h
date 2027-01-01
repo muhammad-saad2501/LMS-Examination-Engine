@@ -1,3 +1,4 @@
+#pragma once
 #include "Instructor.h"
 
 class Course
@@ -6,7 +7,7 @@ class Course
     string code;
     string name;
     int creditHours;
-    string prerequisiteCode;
+    string prerequisite;
     Instructor instructor;
     bool instructorAssigned;
     public:
@@ -14,75 +15,37 @@ class Course
     {
         code = "";
         name = "";
-        creditHours = 3;
-        prerequisiteCode = "";
+        creditHours = 1;
+        prerequisite = "";
         instructorAssigned = false;
     }
-    Course(string c, string n, int ch, string prereq)
+    Course(string c, string n, int ch, string pre)
     {
         code = c;
         name = n;
-        setCreditHours(ch);
-        prerequisiteCode = prereq;
-        instructorAssigned = false;
-    }
-    void setCode(string c)
-    {
-        code = c;
-    }
-    void setName(string n)
-    {
-        name = n;
-    }
-    void setCreditHours(int ch)
-    {
         if (ch >= 1 && ch <= 4)
             creditHours = ch;
         else
             creditHours = 3;
-    }
-    void setPrerequisiteCode(string p)
-    {
-        prerequisiteCode = p;
+        prerequisite = pre;
+        instructorAssigned = false;
     }
     void assignInstructor(Instructor i)
     {
         instructor = i;
         instructorAssigned = true;
     }
-    string getCode()
-    {
-        return code;
-    }
-    string getName()
-    {
-        return name;
-    }
-    int getCreditHours()
-    {
-        return creditHours;
-    }
-    string getPrerequisiteCode()
-    {
-        return prerequisiteCode;
-    }
-    bool hasPrerequisite()
-    {
-        return prerequisiteCode != "";
-    }
+    string getCode() { return code; }
+    string getName() { return name; }
+    int getCreditHours() { return creditHours; }
+    string getPrerequisite() { return prerequisite; }
     void display()
     {
-        cout << code << " - " << name << " (" << creditHours << " credit hours)" << endl;
-        if (hasPrerequisite())
-            cout << "  Prerequisite: " << prerequisiteCode << endl;
-        else
-            cout << "  Prerequisite: None" << endl;
+        cout << code << " - " << name << " (" << creditHours << " CH)";
+        if (prerequisite != "")
+            cout << ", Prereq: " << prerequisite;
         if (instructorAssigned)
-        {
-            cout << "  Instructor: ";
-            instructor.display();
-        }
-        else
-            cout << "  Instructor: Not assigned" << endl;
+            cout << ", Taught by: " << instructor.getName();
+        cout << endl;
     }
 };
