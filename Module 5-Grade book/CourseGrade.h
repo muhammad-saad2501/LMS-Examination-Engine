@@ -1,3 +1,4 @@
+#pragma once
 #include "Assessment.h"
 
 class CourseGrade
@@ -8,112 +9,65 @@ class CourseGrade
     int creditHours;
     Assessment assessments[5];
     int assessmentCount;
-    double totalWeight;
     public:
- 
     CourseGrade()
     {
         courseCode = "";
         courseName = "";
         creditHours = 3;
         assessmentCount = 0;
-        totalWeight = 0;
     }
-
     CourseGrade(string code, string name, int ch)
     {
         courseCode = code;
         courseName = name;
-        setCreditHours(ch);
+        creditHours = ch;
         assessmentCount = 0;
-        totalWeight = 0;
     }
-
-    void setCreditHours(int ch)
-    {
-        if (ch >= 1 && ch <= 4)
-            creditHours = ch;
-        else
-            creditHours = 3;
-    }
-
+    string getCourseCode() { return courseCode; }
+    int getCreditHours() { return creditHours; }
+    // AGGREGATION: the Assessment (or a Quiz) is made outside and given to us
     bool addAssessment(Assessment a)
     {
         if (assessmentCount >= 5)
-        {
-            cout << "Maximum 5 assessments allowed!" << endl;
             return false;
-        }
-        if (totalWeight + a.getWeight() > 100)
-        {
-            cout << "Total weight cannot be more than 100%!" << endl;
-            return false;
-        }
         assessments[assessmentCount] = a;
         assessmentCount++;
-        totalWeight = totalWeight + a.getWeight();
         return true;
     }
-
-    string getCourseCode()
-    {
-        return courseCode;
-    }
-    string getCourseName()
-    {
-        return courseName;
-    }
-    int getCreditHours()
-    {
-        return creditHours;
-    }
-
     double getPercentage()
     {
         double total = 0;
         for (int i = 0; i < assessmentCount; i++)
-        {
             total = total + assessments[i].getWeightedScore();
-        }
         return total;
     }
-
-    string getLetterGrade()
+    char getLetterGrade()
     {
         double p = getPercentage();
-        if (p >= 90)
-            return "A";
-        else if (p >= 80)
-            return "B";
-        else if (p >= 70)
-            return "C";
-        else if (p >= 60)
-            return "D";
-        else
-            return "F";
+        if (p >= 90) return 'A';
+        if (p >= 80) return 'B';
+        if (p >= 70) return 'C';
+        if (p >= 60) return 'D';
+        return 'F';
     }
-    double getGradePoints()
+    int getGradePoints()
     {
-        double p = getPercentage();
-        if (p >= 90)
-            return 4.0;
-        else if (p >= 80)
-            return 3.0;
-        else if (p >= 70)
-            return 2.0;
-        else if (p >= 60)
-            return 1.0;
-        else
-            return 0.0;
+        char g = getLetterGrade();
+        if (g == 'A') return 4;
+        if (g == 'B') return 3;
+        if (g == 'C') return 2;
+        if (g == 'D') return 1;
+        return 0;
     }
     void display()
     {
-        cout << courseCode << " - " << courseName << " (" << creditHours << " credit hours)" << endl;
+        cout << courseCode << " - " << courseName << " (" << creditHours << " CH)" << endl;
         for (int i = 0; i < assessmentCount; i++)
         {
+            cout << "   ";
             assessments[i].display();
         }
-        cout << "  Percentage: " << int(getPercentage() * 100) / 100.0 << "%" << endl;
-        cout << "  Grade: " << getLetterGrade() << " (" << getGradePoints() << " points)" << endl;
+        cout << "   Total: " << getPercentage() << "%  Grade: " << getLetterGrade() << endl;
     }
 };
