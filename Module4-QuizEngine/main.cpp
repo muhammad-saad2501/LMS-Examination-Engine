@@ -3,7 +3,7 @@
 int main()
 {
     Course oop("CS201", "Object Oriented Programming", 3, "");
-    Student ali("M.Saad", 31);
+    Student saad("M.Saad", 31);
 
     Quiz quiz("QZ-03", 20);
     quiz.setCourse(oop);
@@ -13,7 +13,7 @@ int main()
                      "public", "static", "private", "friend", 'C', 5);
     quiz.takeQuiz();
     quiz.showResult();
-    quiz.showResultFor(ali);
+    quiz.showResultFor(saad);
     cout << "Weight of quiz: " << quiz.getWeight() << "%" << endl;
     return 0;
 }
