@@ -10,7 +10,7 @@ class CourseGrade
     int assessmentCount;
     double totalWeight;
     public:
-    // Default constructor
+ 
     CourseGrade()
     {
         courseCode = "";
@@ -19,7 +19,7 @@ class CourseGrade
         assessmentCount = 0;
         totalWeight = 0;
     }
-    // Parameterized constructor
+
     CourseGrade(string code, string name, int ch)
     {
         courseCode = code;
@@ -28,7 +28,7 @@ class CourseGrade
         assessmentCount = 0;
         totalWeight = 0;
     }
-    // Setter (with validation)
+
     void setCreditHours(int ch)
     {
         if (ch >= 1 && ch <= 4)
@@ -36,7 +36,7 @@ class CourseGrade
         else
             creditHours = 3;
     }
-    // Adds an assessment (Quiz, Midterm, Final...) to this course
+
     bool addAssessment(Assessment a)
     {
         if (assessmentCount >= 5)
@@ -54,7 +54,7 @@ class CourseGrade
         totalWeight = totalWeight + a.getWeight();
         return true;
     }
-    // Getters
+
     string getCourseCode()
     {
         return courseCode;
@@ -67,7 +67,7 @@ class CourseGrade
     {
         return creditHours;
     }
-    // Final percentage = sum of weighted scores of all assessments
+
     double getPercentage()
     {
         double total = 0;
@@ -77,7 +77,7 @@ class CourseGrade
         }
         return total;
     }
-    // Letter grade conversion
+
     string getLetterGrade()
     {
         double p = getPercentage();
@@ -92,7 +92,6 @@ class CourseGrade
         else
             return "F";
     }
-    // Grade points for GPA
     double getGradePoints()
     {
         double p = getPercentage();
