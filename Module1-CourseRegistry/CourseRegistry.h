@@ -1,11 +1,13 @@
+#pragma once
 #include "Course.h"
+#include "../Module 5-Grade book/Student.h"
 
 class CourseRegistry
 {
     private:
-    Course courses[20];
+    Course courses[10];
     int courseCount;
-    int findCourseIndex(string code)
+    int findCourse(string code)
     {
         for (int i = 0; i < courseCount; i++)
         {
@@ -19,68 +21,47 @@ class CourseRegistry
     {
         courseCount = 0;
     }
-    bool addCourse(Course c)
+    bool addCourse(string code, string name, int ch, string prereq)
     {
-        if (courseCount >= 20)
+        if (courseCount >= 10)
         {
             cout << "Registry is full!" << endl;
             return false;
         }
-        if (findCourseIndex(c.getCode()) != -1)
-        {
-            cout << "Course " << c.getCode() << " already exists!" << endl;
-            return false;
-        }
-        if (c.hasPrerequisite() && findCourseIndex(c.getPrerequisiteCode()) == -1)
-        {
-            cout << "Cannot add " << c.getCode() << ": prerequisite "
-                 << c.getPrerequisiteCode() << " does not exist!" << endl;
-            return false;
-        }
+        Course c(code, name, ch, prereq);
         courses[courseCount] = c;
         courseCount++;
         return true;
     }
-    bool assignInstructor(string code, Instructor i)
+    void assignInstructor(string code, Instructor i)
     {
-        int index = findCourseIndex(code);
-        if (index == -1)
-        {
-            cout << "Course " << code << " not found!" << endl;
-            return false;
-        }
-        courses[index].assignInstructor(i);
-        return true;
+        int index = findCourse(code);
+        if (index != -1)
+            courses[index].assignInstructor(i);
     }
-    bool canTakeCourse(string courseCode, string completedCode)
+    bool canStudentTake(Student s, string code)
     {
-        int index = findCourseIndex(courseCode);
+        int index = findCourse(code);
         if (index == -1)
             return false;
-        if (!courses[index].hasPrerequisite())
+        string pre = courses[index].getPrerequisite();
+        if (pre == "")
             return true;
-        return courses[index].getPrerequisiteCode() == completedCode;
+        return s.hasCompleted(pre);
     }
-    int getCourseCount()
+    Course getCourse(string code)
     {
-        return courseCount;
-    }
-    int getTotalCreditHours()
-    {
-        int total = 0;
-        for (int i = 0; i < courseCount; i++)
+        int index = findCourse(code);
+        if (index == -1)
         {
-            total = total + courses[i].getCreditHours();
+            Course empty;
+            return empty;
         }
-        return total;
+        return courses[index];
     }
     void displayAll()
     {
-        cout << "=== Course Registry ===" << endl;
         for (int i = 0; i < courseCount; i++)
-        {
             courses[i].display();
-            cout << endl;
-        }
     }
 };
